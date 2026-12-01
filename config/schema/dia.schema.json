@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bugvoid/Winds/config/schema/dia.schema.json",
+  "title": "Dia de proventos (data/dias/AAAA-MM-DD.json)",
+  "description": "Boletim diário de proventos da B3 interpretado. Seção 6 do plano de arquitetura.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_ex", "gerado_em", "boletim", "empresas"],
+  "properties": {
+    "data_ex": {"$ref": "#/$defs/data"},
+    "gerado_em": {"$ref": "#/$defs/momento"},
+    "boletim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id_noticia",
+        "publicado_em",
+        "manchete",
+        "url_fonte",
+        "situacao",
+        "linhas_fora_do_padrao"
+      ],
+      "properties": {
+        "id_noticia": {"type": "integer", "minimum": 1},
+        "publicado_em": {"$ref": "#/$defs/momento"},
+        "manchete": {"type": "string", "minLength": 1},
+        "url_fonte": {"type": "string", "pattern": "^https://sistemasweb\\.b3\\.com\\.br/"},
+        "situacao": {"enum": ["interpretado", "layout_inesperado"]},
+        "linhas_fora_do_padrao": {"type": "integer", "minimum": 0}
+      }
+    },
+    "empresas": {"type": "array", "items": {"$ref": "#/$defs/empresa"}}
+  },
+  "$defs": {
+    "data": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "data_ou_nulo": {
+      "anyOf": [{"$ref": "#/$defs/data"}, {"type": "null"}]
+    },
+    "momento": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "decimal": {"type": "string", "pattern": "^\\d+(\\.\\d+)?$"},
+    "empresa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nome_pregao", "segmento", "ativos"],
+      "properties": {
+        "nome_pregao": {"type": "string", "minLength": 1},
+        "segmento": {"type": ["string", "null"]},
+        "ativos": {"type": "array", "items": {"$ref": "#/$defs/ativo"}}
+      }
+    },
+    "ativo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isin", "ticker", "especie_original", "classe", "proventos"],
+      "properties": {
+        "isin": {"type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"},
+        "ticker": {"type": "string", "minLength": 1},
+        "especie_original": {"type": "string", "minLength": 1},
+        "classe": {"enum": ["ACAO", "FUNDO", "BDR", "OUTRO"]},
+        "proventos": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/provento"}}
+      }
+    },
+    "provento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chave",
+        "tipo_original",
+        "tipo",
+        "natureza",
+        "valor_por_ativo",
+        "data_aprovacao",
+        "previsao_pagamento",
+        "exercicio",
+        "detalhes",
+        "observacoes_originais"
+      ],
+      "properties": {
+        "chave": {"type": "string", "minLength": 1},
+        "tipo_original": {"type": "string", "minLength": 1},
+        "tipo": {
+          "enum": [
+            "DIVIDENDO",
+            "JCP",
+            "RENDIMENTO",
+            "AMORTIZACAO",
+            "RESTITUICAO_CAPITAL",
+            "RESGATE",
+            "DESDOBRAMENTO",
+            "GRUPAMENTO",
+            "SUBSCRICAO",
+            "DESCONHECIDO"
+          ]
+        },
+        "natureza": {
+          "enum": ["RENDA", "DEVOLUCAO_CAPITAL", "EVENTO_CORPORATIVO", "DESCONHECIDA"]
+        },
+        "valor_por_ativo": {"anyOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "data_aprovacao": {"$ref": "#/$defs/data_ou_nulo"},
+        "previsao_pagamento": {"$ref": "#/$defs/data_ou_nulo"},
+        "exercicio": {"type": ["integer", "null"]},
+        "detalhes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "percentual": {"$ref": "#/$defs/decimal"},
+            "fator": {"$ref": "#/$defs/decimal"},
+            "valor_emissao": {"$ref": "#/$defs/decimal"},
+            "valor_resgate": {"$ref": "#/$defs/decimal"},
+            "isin_incidente": {"type": "string"},
+            "inicio_correcao": {"$ref": "#/$defs/data"},
+            "fim_correcao": {"$ref": "#/$defs/data"}
+          }
+        },
+        "observacoes_originais": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
