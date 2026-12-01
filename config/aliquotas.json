@@ -1,0 +1,6 @@
+[
+  {"tipo": "JCP", "vigente_de": "1996-01-01", "vigente_ate": "2025-12-31", "aliquota": "0.15"},
+  {"tipo": "JCP", "vigente_de": "2026-01-01", "vigente_ate": null, "aliquota": "0.175"},
+  {"tipo": "DIVIDENDO", "vigente_de": "1996-01-01", "vigente_ate": null, "aliquota": "0"},
+  {"tipo": "RENDIMENTO", "vigente_de": "1996-01-01", "vigente_ate": null, "aliquota": "0"}
+]
