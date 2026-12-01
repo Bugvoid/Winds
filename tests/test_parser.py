@@ -281,6 +281,7 @@ def test_tipo_e_especie_desconhecidos():
         ("DRN", "BDR"),
         ("DR1", "BDR"),
         ("DRE", "BDR"),
+        ("BDR", "BDR"),
         ("FIDC", "OUTRO"),
         ("F11", "OUTRO"),
         ("REC", "OUTRO"),

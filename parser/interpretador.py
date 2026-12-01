@@ -70,8 +70,9 @@ TIPOS: dict[str, tuple[str, str]] = {
 }
 TIPO_DESCONHECIDO = ("DESCONHECIDO", "DESCONHECIDA")
 
-# Seção 5.2: ESPEC -> classe. FIDC, F11 e REC são conhecidos, mas ficam em OUTRO até
-# confirmação (seção 10). Qualquer outro valor também vira OUTRO e é contado (RN29).
+# Seção 5.2: ESPEC -> classe. `BDR` entrou por decisão do Luan em 01/12/2026. FIDC, F11
+# e REC são conhecidos, mas ficam em OUTRO até confirmação (seção 10). Qualquer outro
+# valor também vira OUTRO e é contado (RN29).
 CLASSES: dict[str, str] = {
     "ON": "ACAO",
     "PN": "ACAO",
@@ -82,6 +83,7 @@ CLASSES: dict[str, str] = {
     "DRN": "BDR",
     "DR1": "BDR",
     "DRE": "BDR",
+    "BDR": "BDR",
     "FIDC": "OUTRO",
     "F11": "OUTRO",
     "REC": "OUTRO",

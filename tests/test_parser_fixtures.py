@@ -69,12 +69,12 @@ def test_boletim_real_sem_linhas_fora_do_padrao(arquivo):
 
 
 def test_especies_desconhecidas_nos_boletins_reais():
-    """Só a ESPEC `BDR` (INBR99, 19/10/2026) está fora da tabela da seção 5.2."""
+    """Toda ESPEC dos boletins reais está na tabela, inclusive `BDR` (INBR99, 19/10/2026)."""
     desconhecidas: dict[str, int] = {}
     for arquivo in BOLETINS:
         for espec, n in interpretar_fixture(arquivo).diagnostico.especies_desconhecidas.items():
             desconhecidas[espec] = desconhecidas.get(espec, 0) + n
-    assert desconhecidas == {"BDR": 1}
+    assert desconhecidas == {}
 
 
 def test_total_de_proventos_do_periodo():
