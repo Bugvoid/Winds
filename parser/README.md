@@ -6,10 +6,16 @@ Transforma o texto de um boletim diário de proventos da B3 no contrato de dados
 ```python
 from parser import Metadados, interpretar
 
-dia = interpretar(texto, Metadados(id_noticia=3556774, data_hora="2026-11-16 08:43:01",
-                                   manchete='PROVENTOS DOS EMISSORES DEPOSITADOS NA FORMA "EX": 16/11/2026'))
-dia.para_dict()      # JSON de data/dias/AAAA-MM-DD.json
-dia.diagnostico      # contagens para o data/saude.json (T4)
+dia = interpretar(
+    texto,
+    Metadados(
+        id_noticia=3556774,
+        data_hora="2026-11-16 08:43:01",
+        manchete='PROVENTOS DOS EMISSORES DEPOSITADOS NA FORMA "EX": 16/11/2026',
+    ),
+)
+dia.para_dict()  # JSON de data/dias/AAAA-MM-DD.json
+dia.diagnostico  # contagens para o data/saude.json (T4)
 ```
 
 - `texto` é o conteúdo de `<pre id="conteudoDetalhe">`, já com as entidades HTML
